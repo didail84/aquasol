@@ -15,6 +15,7 @@ Suite **Chantier**. Dépôt : `didail84/aquasol`.
 
 ## Historique
 
+- 2026-12-04 — banc d'essai des calculs `tests/banc-calculs.js` (43 cas, fonctions prises telles quelles dans app.js et evo/commun.js) : seuils ANC et collectif recopiés des arrêtés, logique « concentration OU rendement », pH, « < LQ », « nd » ; azote global, flux, charge en EH, ajout de mois (fin de mois, bissextile) ; périodicité par paliers d'EH, contre-analyse à 21 jours, report de saison baignade. Lancé par `npm test` avant chaque version.
 - 2026-12-04 — **2.2.0** : socle 2.0 (barre d’état, Ctrl+K sur les écrans et la base commune, assistant, profils, verrouillage, Réglages communs, plantages), banc d’essai `npm test`, installateurs fabriqués par GitHub (electron-builder), page Claude reconstruite avec le socle.
 
 - 2026-12-04 : première mise en ligne du code sur GitHub.
