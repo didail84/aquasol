@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://data.geopf.fr https://tile.openstreetmap.org https://*.tile.openstreetmap.org; script-src 'self'">
+<title>AquaSol</title>
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside id="barre">
+  <div class="marque">
+    <img src="../build/icon.png" alt="">
+    <div><b>AquaSol</b><small>Analyses eau &amp; sol</small></div>
+  </div>
+  <nav id="menu">
+    <button data-vue="tableau"><span>⏰</span>Échéances</button>
+    <button data-vue="chantiers"><span>🏗️</span>Chantiers</button>
+    <button data-vue="campagnes"><span>🧪</span>Analyses</button>
+    <button data-vue="graphiques"><span>📈</span>Évolution</button>
+    <button data-vue="normes"><span>📘</span>Normes</button>
+    <button data-vue="organismes"><span>🏛️</span>Organismes</button>
+    <button data-vue="ia"><span>✨</span>Assistant IA</button>
+    <button data-vue="reglages"><span>⚙️</span>Réglages</button>
+  </nav>
+  <div id="pied-barre"></div>
+</aside>
+<main id="contenu"></main>
+<div id="modale-fond" hidden><div id="modale"></div></div>
+<div id="toast" hidden></div>
+<script src="normes.js"></script>
+<script src="app.js"></script>
+<script src="lib/qrcode.js"></script>
+<script src="evo/commun.js"></script>
+<script src="evo/terrain.js"></script>
+<script src="evo/documents.js"></script>
+<script src="evo/pilotage.js"></script>
+<script src="evo/ia.js"></script>
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="lib/france-departements.js"></script>
+<script src="evo2/donnees.js"></script>
+<script src="evo2/carte.js"></script>
+<script src="evo2/echanges.js"></script>
+<script src="evo2/terrain2.js"></script>
+<script src="evo2/gestion.js"></script>
+<script src="evo/demarrage.js"></script>
+<script src="evo2/exemples.js"></script>
+</body>
+</html>

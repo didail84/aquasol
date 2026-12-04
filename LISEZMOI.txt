@@ -1,0 +1,180 @@
+AQUASOL — Suivi des analyses d'eau et de sol par chantier
+==========================================================
+
+INSTALLATION
+------------
+Sur le Mac (macOS 12 ou plus récent)
+  1. Décompresse le dossier AquaSol.
+  2. Fais un clic droit sur « Installer_Mac.command » puis « Ouvrir »
+     (la première fois, le Mac demande une confirmation).
+  3. Laisse faire : AquaSol s'installe dans le dossier Applications et s'ouvre.
+     Si Node.js n'est pas encore installé, le Mac demande ton mot de passe une fois.
+
+Sur le PC Windows
+  1. Décompresse le dossier AquaSol (clic droit → « Extraire tout »).
+  2. Double-clique sur « Installer_Windows.bat ».
+     Si Windows affiche « Windows a protégé votre ordinateur » :
+     « Informations complémentaires » → « Exécuter quand même ».
+  3. AquaSol s'installe dans ton profil (pas besoin de droits administrateur)
+     avec un raccourci sur le Bureau et dans le menu Démarrer.
+
+Pour une mise à jour, relance simplement le même installateur : les données sont conservées.
+
+PREMIERS PAS
+------------
+  • Échéances : la page d'accueil. Elle montre les analyses en retard (rouge),
+    à faire sous 30 jours (orange) et prévues plus tard (bleu).
+  • Chantiers : crée un chantier, choisis son type d'ouvrage (phyto ANC, phyto collectif,
+    bassin de baignade, puits, terrassement…). Les points de prélèvement conseillés
+    sont créés automatiquement.
+  • Analyses : saisis les résultats du laboratoire. Les couleurs se mettent à jour
+    tout de suite (vert conforme, orange proche du seuil, rouge hors norme).
+    Saisis « <5 » pour une valeur sous la limite de quantification.
+  • Évolution : graphiques par point et par paramètre, avec les seuils.
+  • Normes : tous les seuils mini / maxi et les règles de périodicité, modifiables.
+  • Réglages → « Charger des exemples » pour découvrir le logiciel.
+
+ALERTES DE PÉRIODICITÉ
+----------------------
+  • Prochaine analyse = date du dernier prélèvement + fréquence du type d'ouvrage.
+  • Pas encore d'analyse : la date de mise en service sert de départ
+    (phyto : analyse de démarrage 6 mois après).
+  • Phyto collectif / station : fréquence selon la taille en EH.
+  • Bassin de baignade : uniquement pendant la saison (mai → septembre).
+  • Terres excavées : alerte 15 jours avant la date d'évacuation prévue.
+  • Résultat hors norme : contre-analyse proposée sous 21 jours.
+  • Après 3 campagnes conformes d'affilée : AquaSol signale que l'on peut espacer
+    (si la réglementation le permet).
+  • Contrôle SPANC : rappel selon la périodicité de la commune.
+  • Une notification s'affiche à l'ouverture, et le bouton « Exporter vers le calendrier »
+    crée un fichier .ics à ouvrir sur le téléphone ou dans le calendrier.
+
+ORGANISMES ET LABORATOIRES
+--------------------------
+  • Onglet « Organismes » : annuaire des laboratoires, bureaux d'études et organismes
+    officiels (LABEAU, ANSES, COFRAC, LNE, ARS, police de l'eau, SPANC, Agence de l'eau).
+  • Pour chaque laboratoire, coche ses agréments (agréé eau, agréé eaux santé ANSES,
+    accrédité COFRAC, certifié sites et sols pollués) et la date de vérification sur
+    le site officiel : AquaSol rappelle de revérifier (agrément eau : 2 ans maximum).
+  • « Qui fait quelle analyse ? » : pour chaque type d'analyse, ce que l'entreprise peut
+    mesurer elle-même et ce qui doit passer par un laboratoire agréé ou accrédité.
+    Exemple : station collective → laboratoire agréé obligatoire, sauf pH, température
+    et débit (arrêté du 21/07/2015, article 17).
+  • À la saisie d'une analyse, choisis le laboratoire dans l'annuaire : AquaSol vérifie
+    qu'il a l'agrément exigé et l'affiche en vert, orange ou rouge.
+
+ASSISTANT IA GEMINI
+-------------------
+  1. Crée une clé gratuite sur https://aistudio.google.com/apikey (compte Google).
+  2. Colle-la dans Réglages → Assistant IA, puis clique sur « Tester la connexion ».
+  Ensuite :
+  • « Importer un PDF de labo » : Gemini lit le rapport et remplit les valeurs
+    (tu vérifies avant d'appliquer).
+  • « Interpréter » : explication des dépassements, causes probables, actions.
+  • « Résumé de la semaine » sur la page Échéances.
+  • Page « Assistant IA » : questions libres sur un chantier ou la réglementation.
+  Les données envoyées passent par Google. L'IA peut être coupée chantier par chantier
+  (Modifier le chantier) ou complètement (Réglages).
+
+MAC + PC : MÊMES DONNÉES
+------------------------
+  Réglages → « Choisir un dossier partagé » : choisis un dossier iCloud Drive, OneDrive
+  ou Google Drive, et le même dossier sur l'autre ordinateur.
+  N'ouvre AquaSol que sur un ordinateur à la fois.
+  Une sauvegarde automatique est faite chaque jour (15 derniers jours conservés).
+
+NOUVEAUTÉS (version 2)
+----------------------
+TERRAIN
+  • Tournées : choisis les prélèvements à faire, AquaSol les met dans l'ordre du trajet
+    le plus court (depuis ton dépôt, à renseigner dans Réglages → Terrain), avec
+    itinéraire, feuille de tournée (matériel à emporter), étiquettes, bordereaux et
+    bons de commande par laboratoire. « Prélever » ouvre la fiche de l'arrêt.
+  • Fiche de prélèvement : heure, type (ponctuel / moyen 24 h), débit, météo, pluie des
+    3 jours précédents (bouton « Auto » dans la version installée), aspect de l'eau,
+    état de l'ouvrage, position GPS, photos (appareil photo du téléphone sur la page Claude).
+  • Flacons à QR code : AquaSol déduit le flaconnage des paramètres, imprime les
+    étiquettes (planche A4, 3 colonnes) et le bordereau d'envoi à signer. Chaque flacon
+    est suivi : prévu → prélevé → envoyé → reçu par le labo → résultats reçus.
+  • Contrôles de saisie : valeurs impossibles bloquées (pH > 14, valeur négative…),
+    incohérences signalées (sortie plus chargée que l'entrée, DBO5 > DCO, ammonium >
+    azote Kjeldahl, écart x10 avec l'historique…). Duplicata avec calcul de l'écart.
+  • Page Claude hors connexion : si le réseau coupe, les modifications restent sur
+    le téléphone (bandeau orange) et partent dès le retour du réseau.
+
+RÉGLEMENTAIRE ET DOCUMENTS (bouton « Documents » sur un chantier)
+  • Débit, flux (kg/j), charge hydraulique et organique (% de la capacité en EH).
+  • Bilan annuel de fonctionnement (statistiques, graphiques, carnet, conclusion IA).
+  • Cahier de vie (sections 1 à 3 du modèle officiel), prérempli.
+  • Courriers types : résultats, dépassement, rappel, envoi du bilan (amélioration IA).
+  • Bon de commande au laboratoire, espace client (page web en lecture seule),
+    contrat de suivi pour le devis global (PDF, Excel, fichier .json).
+  • Carnet d'entretien par chantier : entretien, faucardage, boues, incidents, travaux,
+    actions à faire (rappelées sur la page d'accueil).
+
+FIABILITÉ
+  • Étapes : saisi → vérifié → validé (verrouillé). Historique de chaque modification
+    (qui, quand, quoi).
+  • Paramètres calculés (ex. azote global = NTK + nitrates + nitrites) ; formules
+    modifiables dans Normes.
+  • Import des fichiers Excel (.xlsx) ou CSV du laboratoire, avec correspondance
+    automatique des noms de paramètres (ou par l'IA).
+  • Pilotage : conformité de tous les ouvrages, dérives (paramètre qui se dégrade
+    3 fois de suite), comparaison entre ouvrages du même type, coûts et budget.
+
+GESTION
+  • Coût de chaque analyse, coûts par ouvrage et par laboratoire, budget prévisionnel.
+  • Import des chantiers depuis PhytoQuant (fichier .json, .xlsx ou .csv) : bouton
+    « Importer » dans Chantiers. Le fichier « devis global » (.json) contient :
+    source, type « contrat-suivi-analytique », chantier, lignes (catégorie, désignation,
+    unité, quantité, prixUnitaireHT, totalHT) et totalHT.
+
+ASSISTANT IA
+  • Contrôle IA des valeurs : repère les erreurs d'unité, de virgule, les inversions,
+    et propose des corrections (tu choisis lesquelles appliquer).
+  • Conseils et ajustements : bilan, causes probables, actions datées à ajouter au
+    carnet d'entretien en un clic, ajustement du suivi (analyse avancée, fréquence,
+    paramètres à ajouter).
+  • Plan d'entretien sur 12 mois, analyse IA de tout le parc (priorités), conseils
+    pour une tournée, rédaction du bilan annuel et des courriers.
+
+NOUVEAUTÉS (version 2.1)
+------------------------
+  • Carte (nouveau menu) : toutes les installations sur une carte, filtres (phyto,
+    ANC / collectif, filière Aquatiris / InphytO, année de réalisation, commune),
+    couleurs selon l'état du suivi, le type, la filière ou l'année. Fonds : Plan IGN,
+    photos aériennes IGN, OpenStreetMap (version installée, internet nécessaire) ou
+    contours des départements (toujours disponibles, y compris sur la page Claude).
+    - « Importer une liste » : fichier Excel, CSV ou JSON (PhytoQuant) des phyto réalisées.
+    - « Retrouver le GPS » : coordonnées depuis les adresses (Base Adresse Nationale,
+      gratuite, version installée). Sinon « Placer sur la carte » puis un clic.
+    - Exports : Google My Maps (CSV), Google Earth (KML), QGIS (GeoJSON), liste PDF
+      avec carte. Pour My Maps : créer une carte, « Importer » le CSV, partager le lien.
+  • Fichiers EDILABO des laboratoires (XML SANDRE) : bouton dans la fiche d'analyse.
+  • Télésurveillance : import d'un export Sofrel ou autre (CSV / Excel) sur la fiche
+    chantier ; volume journalier, jours de surcharge, alarmes, débit repris dans l'analyse.
+  • Statistiques (onglet Évolution) : percentiles 90 / 95, moyenne géométrique,
+    moyenne glissante 12 mois, test de tendance de Mann-Kendall ; classement officiel
+    des eaux de baignade (directive 2006/7/CE).
+  • Signatures au doigt (préleveur, client, remise au labo) et « Fiche PDF » du
+    prélèvement avec photos et signatures.
+  • Matériel et étalonnage (Organismes → Matériel) : historique par appareil, alerte
+    quand l'étalonnage est dépassé, rappel sur la feuille de tournée.
+  • Tournées : heure de rendez-vous, e-mail et SMS pré-rédigés, avis de passage (PDF),
+    fichier agenda (.ics) et fichier de publipostage.
+  • Factures (Pilotage → Factures, ou Documents → Facturer) : numérotation continue,
+    PDF, relances, suivi des paiements, export comptable CSV (pour Everwin).
+    Renseigne SIRET, TVA, IBAN et mentions dans Réglages → Facturation.
+  • Espaces clients mis à jour automatiquement : pages écrites dans un dossier partagé
+    (OneDrive, Google Drive…), chantier par chantier (case « Espace client »).
+  • Utilisateurs et rôles (Réglages) : préleveur, valideur, responsable, avec code PIN
+    facultatif. Si le fichier de données est modifié depuis un autre ordinateur,
+    AquaSol propose de recharger.
+
+IMPORTANT
+---------
+  Les seuils livrés (arrêté du 7/09/2009 ANC, arrêté du 21/07/2015, arrêté du 11/01/2007
+  eau potable, directive baignade, arrêté du 8/01/1998, arrêté ISDI du 12/12/2014…)
+  sont une base de référence. Ils doivent être vérifiés régulièrement et adaptés
+  aux prescriptions de chaque ouvrage (arrêté préfectoral, SPANC, police de l'eau).
+  Les plages « sol agronomique » et « bassin d'agrément » sont indicatives.

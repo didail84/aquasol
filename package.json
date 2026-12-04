@@ -1,0 +1,18 @@
+{
+  "name": "aquasol",
+  "productName": "AquaSol",
+  "version": "2.1.0",
+  "description": "Suivi des analyses d'eau et de sol par chantier, avec normes, alertes de périodicité et assistant IA Gemini",
+  "main": "main.js",
+  "author": "Didier Beltran",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "pack-mac": "electron-packager . AquaSol --overwrite --icon=build/icon.icns --out=dist --ignore=^/dist --ignore=^/Installer --ignore=LISEZMOI",
+    "pack-win": "electron-packager . AquaSol --overwrite --platform=win32 --arch=x64 --icon=build/icon.ico --out=dist --ignore=^/dist --ignore=^/Installer --ignore=LISEZMOI"
+  },
+  "devDependencies": {
+    "electron": "43.7.11",
+    "@electron/packager": "^20.3.0"
+  }
+}
