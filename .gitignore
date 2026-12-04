@@ -6,3 +6,5 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.log
+controle-qualite.json
+controle-socle.json

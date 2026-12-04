@@ -1,6 +1,9 @@
 // AquaSol — processus principal Electron
-const { app, BrowserWindow, ipcMain, dialog, Notification, shell, Menu } = require("electron");
+const { app, BrowserWindow, ipcMain, dialog, Notification, shell, Menu } = require('electron');
 const path = require("path");
+/* Banc d'essai (npm test) : données dans un dossier temporaire vide */
+const BANC = process.argv.includes('--banc-essai');
+if (BANC) app.setPath('userData', path.join(require('os').tmpdir(), 'aquasol-banc-' + process.pid));
 const fs = require("fs");
 const os = require("os");
 
@@ -54,6 +57,7 @@ function creerFenetre() {
     backgroundColor: "#f4f6f3",
     webPreferences: { preload: path.join(__dirname, "preload.js"), contextIsolation: true, nodeIntegration: false }
   });
+  if (BANC) require('./tests/demarrage.js')(fenetre, app);
   fenetre.loadFile(path.join(__dirname, "app", "index.html"));
   fenetre.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: "deny" }; });
 
@@ -105,6 +109,7 @@ if (process.env.AQUASOL_CAPTURE) {
   dialog.showOpenDialog = async () => fileOuvrir.length ? { canceled: false, filePaths: [fileOuvrir.shift()] } : { canceled: true, filePaths: [] };
 }
 app.whenReady().then(() => {
+  require('./socle-main.js').installer({ app, ipcMain, shell, dialog, Notification, PKG: require('./package.json'), fenetre: () => BrowserWindow.getAllWindows()[0] });
   Menu.setApplicationMenu(Menu.buildFromTemplate(menuModele));
   if (process.platform === "win32") app.setAppUserModelId("fr.compagniedesforestiers.aquasol");
   creerFenetre();

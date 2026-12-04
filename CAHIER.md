@@ -4,15 +4,17 @@ Suite **Chantier**. Dépôt : `didail84/aquasol`.
 
 ## État au 4 décembre 2026
 
-- Version mise en ligne : **2.1.0**, telle que livrée par Didier (code du kit d’installation, sans modification).
+- Version : **2.2.0** (2.1.0 = version livrée par Didier, premier envoi).
 - Ce que fait le logiciel : Analyses d’eau et de sol par chantier : normes mini/maxi, alertes de périodicité, carte, documents, assistant IA Gemini.
 - Technique : Electron 43.7.11 (electron-packager) ; page Claude construite par web/construire_page.py ; carte Leaflet.
 
 ## Reste à faire
 
-- Passer au socle 2.0 et au contrôle qualité (aucun test automatique aujourd’hui).
-- Passer d’electron-packager à electron-builder + workflows GitHub (banc d’essai + installateurs).
+- Contrôle qualité des normes et des alertes (valeurs recopiées à la main depuis les textes officiels, analyses réelles) : aujourd’hui le banc vérifie le socle et le démarrage réel, pas encore les calculs.
+- Les scripts electron-packager du kit restent utilisables ; les installateurs de GitHub passent par electron-builder.
 
 ## Historique
+
+- 2026-12-04 — **2.2.0** : socle 2.0 (barre d’état, Ctrl+K sur les écrans et la base commune, assistant, profils, verrouillage, Réglages communs, plantages), banc d’essai `npm test`, installateurs fabriqués par GitHub (electron-builder), page Claude reconstruite avec le socle.
 
 - 2026-12-04 : première mise en ligne du code sur GitHub.
