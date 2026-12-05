@@ -1,7 +1,7 @@
 {
   "name": "aquasol",
   "productName": "AquaSol",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Suivi des analyses d'eau et de sol par chantier, avec normes, alertes de périodicité et assistant IA Gemini",
   "main": "main.js",
   "author": "Didier Beltran",
