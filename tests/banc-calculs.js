@@ -68,6 +68,19 @@ cas('A14', 'Température 26 °C → hors norme (< 25 °C)', st('collectif_rejet'
 cas('A15', 'Limite de quantification « < 50 » au-dessus du seuil 35 → à vérifier (proche)', st('anc_rejet', 'DBO5', null, '<50'), 'proche');
 cas('A16', 'Valeur « nd » (non détecté) → conforme', st('anc_rejet', 'DBO5', null, 'nd'), 'ok');
 
+/* Eau destinée à la consommation (arrêté du 11/01/2007 modifié, annexe I) — ajoutés par la série commune (09/12/2026) :
+   nitrates ≤ 50 mg/L, nitrites ≤ 0,5 mg/L au robinet, ammonium ≤ 0,1 mg/L (référence), pH entre 6,5 et 9, E. coli 0 / 100 mL */
+cas('A17', 'Eau potable : nitrates 49 mg/L → conforme mais proche', st('eau_potable', 'NO3', null, '49'), 'proche');
+cas('A18', 'Eau potable : nitrates 51 mg/L → hors norme', st('eau_potable', 'NO3', null, '51'), 'hors');
+cas('A19', 'Eau potable : nitrites 0,6 mg/L → hors norme (limite 0,5)', st('eau_potable', 'NO2', null, '0,6'), 'hors');
+cas('A20', 'Eau potable : nitrites 0,3 mg/L → conforme', st('eau_potable', 'NO2', null, '0,3'), 'ok');
+cas('A21', 'Eau potable : ammonium 0,12 mg/L → hors référence (0,1)', st('eau_potable', 'NH4', null, '0,12'), 'hors');
+cas('A22', 'Eau potable : pH 6,4 → hors (plage 6,5 – 9)', st('eau_potable', 'PH', null, '6,4'), 'hors');
+cas('A23', 'Eau potable : pH 9,1 → hors', st('eau_potable', 'PH', null, '9,1'), 'hors');
+cas('A24', 'Eau potable : pH 7,5 → conforme', st('eau_potable', 'PH', null, '7,5'), 'ok');
+cas('A25', 'Eau potable : 1 E. coli / 100 mL → hors norme (limite 0)', st('eau_potable', 'ECOLI', null, '1'), 'hors');
+cas('A26', 'Eau potable : 0 E. coli → conforme', st('eau_potable', 'ECOLI', null, '0'), 'ok');
+
 console.log('\nB. Double calcul');
 /* rendement = (entrée − sortie) / entrée */
 const r = F.evaluerParam(P('collectif_rejet', 'DBO5'), {entree: '320', sortie: '24'}).rendement;

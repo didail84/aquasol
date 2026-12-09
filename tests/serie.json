@@ -1,0 +1,41 @@
+{
+  "avant": [
+    "web/adaptateur-page.js"
+  ],
+  "logiciel": "AquaSol",
+  "bancs": [
+    "node tests/banc-calculs.js"
+  ],
+  "mutation": {
+    "fichiers": [
+      "app/app.js",
+      "app/evo/commun.js",
+      "app/normes.js"
+    ],
+    "fonctions": {
+      "app/app.js": [
+        "lireValeur",
+        "evaluerParam",
+        "evaluerCampagne",
+        "frequenceMois",
+        "dansSaison",
+        "versProchaineSaison",
+        "etatDate",
+        "echeancePoint",
+        "ajoutJours",
+        "ajoutMois",
+        "ecartJours",
+        "nombre"
+      ],
+      "app/evo/commun.js": [
+        "evaluerFormule",
+        "calculerParametres",
+        "fluxCampagne"
+      ]
+    },
+    "commande": "node tests/banc-calculs.js",
+    "mutants": 30,
+    "seuil": 0.4,
+    "objectif": 0.7
+  }
+}

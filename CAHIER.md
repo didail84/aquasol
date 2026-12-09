@@ -15,6 +15,7 @@ Suite **Chantier**. Dépôt : `didail84/aquasol`.
 
 ## Historique
 
+- 2026-12-09 — **2.3.1** : série de tests commune (socle 3.1) ; Carte : plus d’erreur « clearRect » ni de carte fantôme quand on change de filtre rapidement ; Banc d’essai : 10 nouveaux cas sur les seuils d’eau potable (arrêté du 11 janvier 2007)
 - 2026-12-05 — **2.3.0** : socle 3.0.0 « Le Carrefour » (réglages communs, registre et lancement des logiciels, Ctrl+Maj+K, rangement de la fenêtre, panneaux redimensionnables, dispositions, mode chantier, presse-papiers chantier, envois entre logiciels, Quoi de neuf, Prochainement, Mon idée, astuces, santé).
 
 - 2026-12-04 — banc d'essai des calculs `tests/banc-calculs.js` (43 cas, fonctions prises telles quelles dans app.js et evo/commun.js) : seuils ANC et collectif recopiés des arrêtés, logique « concentration OU rendement », pH, « < LQ », « nd » ; azote global, flux, charge en EH, ajout de mois (fin de mois, bissextile) ; périodicité par paliers d'EH, contre-analyse à 21 jours, report de saison baignade. Lancé par `npm test` avant chaque version.

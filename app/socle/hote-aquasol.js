@@ -11,7 +11,7 @@
   'use strict';
   var S = window.Socle;
   if (!S) return;
-  S.init({logiciel: "AquaSol", version: "2.3.0", suite: 'chantier', cles: [], depot: 'didail84/aquasol',
+  S.init({logiciel: "AquaSol", version: "2.3.1", suite: 'chantier', cles: [], depot: 'didail84/aquasol',
     recharger: function () { location.reload(); }});
   var RETIRER = ["Ctrl+Z", "Ctrl+Maj+Z", "Ctrl+Maj+D"];
   S.raccourcis = S.raccourcis.filter(function (r) { return RETIRER.indexOf(r.combo) < 0; });
@@ -32,7 +32,10 @@
 
   /* ---------- Socle 3.0 : Le Carrefour — nouveautés, prochainement, liens avec les autres logiciels ---------- */
   var SC = window.Socle;
-  SC.conf.nouveautes = [{version: '2.3.0', date: '2026-12-05', lignes: [
+  SC.conf.nouveautes = [{version: '2.3.1', date: '2026-12-09', lignes: [
+    'Carte : plus d’erreur « clearRect » ni de carte fantôme quand on change de filtre rapidement.',
+    'Banc d’essai : 10 nouveaux cas sur les seuils d’eau potable (arrêté du 11 janvier 2007).'
+  ]}, {version: '2.3.0', date: '2026-12-05', lignes: [
     {texte: 'Le Carrefour (Ctrl+Maj+K) : tous vos logiciels en tuiles, « Reprendre » là où vous en étiez, chercher dans tous les logiciels, santé de l’ensemble, copie de toutes les sauvegardes sur clé USB ou NAS.', aller: function () { window.Socle.carrefour.ouvrir(); }},
     {texte: 'Réglages communs : thème, taille du texte, densité, langue, niveau d’affichage, clé de l’assistant IA, code de verrouillage, profils et en-tête société (PDF, devis) — changés une fois, appliqués dans tous les logiciels.', aller: function () { window.Socle.ui.reglages('communs'); }},
     {texte: 'Fenêtre : Ctrl+Alt+← → ↑ ↓ rangent la fenêtre sur une moitié de l’écran (Ctrl+Alt+Entrée : grande), bords des panneaux à tirer à la souris, dispositions mémorisées, mode chantier à gros boutons (Ctrl+Alt+M).', aller: function () { window.Socle.fenetre.ouvrirDispositions(); }},

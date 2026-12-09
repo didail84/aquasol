@@ -37,8 +37,22 @@ function couleurCh(ch, mode, filieres) {
 const aGps = (ch) => nombre(ch.lat) !== null && nombre(ch.lon) !== null;
 
 let carteLeaflet = null, placementEnCours = null;
+/* Défaut connu de Leaflet (moteur « canvas ») : un redessin programmé peut arriver après le retrait de la carte
+   et planter sur « clearRect ». On ignore simplement ce redessin devenu inutile. */
+if (typeof L !== "undefined" && L.Canvas && !L.Canvas.prototype.__aquasolGarde) {
+  const redessiner = L.Canvas.prototype._redraw;
+  L.Canvas.prototype._redraw = function () { if (!this._ctx || !this._map) { this._redrawRequest = null; return; } return redessiner.apply(this, arguments); };
+  L.Canvas.prototype.__aquasolGarde = true;
+}
 VUES.carte = (c, params) => {
-  if (carteLeaflet) { try { carteLeaflet.remove(); } catch {} carteLeaflet = null; }
+  if (carteLeaflet) {
+    /* Leaflet programme un dernier redessin en retirant ses couches : on l'annule après le retrait,
+       sinon il redessine une carte déjà retirée (erreur « clearRect » à chaque changement de filtre) */
+    const rendus = new Set([carteLeaflet._renderer]); Object.values(carteLeaflet._layers || {}).forEach((l) => rendus.add(l._renderer));
+    try { carteLeaflet.off(); carteLeaflet.remove(); } catch {}
+    rendus.forEach((r) => { if (r && r._redrawRequest) { L.Util.cancelAnimFrame(r._redrawRequest); r._redrawRequest = null; } });
+    carteLeaflet = null;
+  }
   const f = { groupe: params.groupe ?? "phyto", filiere: params.filiere || "", annee: params.annee || "", q: params.q || "", archives: !!params.archives, mode: params.mode || "etat", fond: params.fond || (WEB ? "contours" : "plan") };
   const liste = filtrerCarte(f); const avec = liste.filter(aGps), sans = liste.filter(ch => !aGps(ch));
   const filieres = [...new Set(D.chantiers.map(ch => ch.filiere || "—"))].sort();
@@ -118,7 +132,8 @@ VUES.carte = (c, params) => {
     ch.lat = ev.latlng.lat.toFixed(5); ch.lon = ev.latlng.lng.toFixed(5); ch.gpsSource = "placé sur la carte le " + dateLocale(auj());
     sauver(); toast(`${ch.nom} placé sur la carte.`); aller("carte", { ...f, focus: ch.id });
   });
-  setTimeout(() => carte.invalidateSize(), 50);
+  /* La carte a pu être remplacée entre-temps (changement de filtre) : ne pas redessiner une carte retirée (erreur « clearRect ») */
+  setTimeout(() => { if (carteLeaflet === carte && carte._container && carte._container.isConnected) carte.invalidateSize(); }, 50);
 };
 
 /* ---------- Géolocalisation des adresses ---------- */

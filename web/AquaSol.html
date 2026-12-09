@@ -7428,8 +7428,22 @@ function couleurCh(ch, mode, filieres) {
 const aGps = (ch) => nombre(ch.lat) !== null && nombre(ch.lon) !== null;
 
 let carteLeaflet = null, placementEnCours = null;
+/* Défaut connu de Leaflet (moteur « canvas ») : un redessin programmé peut arriver après le retrait de la carte
+   et planter sur « clearRect ». On ignore simplement ce redessin devenu inutile. */
+if (typeof L !== "undefined" && L.Canvas && !L.Canvas.prototype.__aquasolGarde) {
+  const redessiner = L.Canvas.prototype._redraw;
+  L.Canvas.prototype._redraw = function () { if (!this._ctx || !this._map) { this._redrawRequest = null; return; } return redessiner.apply(this, arguments); };
+  L.Canvas.prototype.__aquasolGarde = true;
+}
 VUES.carte = (c, params) => {
-  if (carteLeaflet) { try { carteLeaflet.remove(); } catch {} carteLeaflet = null; }
+  if (carteLeaflet) {
+    /* Leaflet programme un dernier redessin en retirant ses couches : on l'annule après le retrait,
+       sinon il redessine une carte déjà retirée (erreur « clearRect » à chaque changement de filtre) */
+    const rendus = new Set([carteLeaflet._renderer]); Object.values(carteLeaflet._layers || {}).forEach((l) => rendus.add(l._renderer));
+    try { carteLeaflet.off(); carteLeaflet.remove(); } catch {}
+    rendus.forEach((r) => { if (r && r._redrawRequest) { L.Util.cancelAnimFrame(r._redrawRequest); r._redrawRequest = null; } });
+    carteLeaflet = null;
+  }
   const f = { groupe: params.groupe ?? "phyto", filiere: params.filiere || "", annee: params.annee || "", q: params.q || "", archives: !!params.archives, mode: params.mode || "etat", fond: params.fond || (WEB ? "contours" : "plan") };
   const liste = filtrerCarte(f); const avec = liste.filter(aGps), sans = liste.filter(ch => !aGps(ch));
   const filieres = [...new Set(D.chantiers.map(ch => ch.filiere || "—"))].sort();
@@ -7509,7 +7523,8 @@ VUES.carte = (c, params) => {
     ch.lat = ev.latlng.lat.toFixed(5); ch.lon = ev.latlng.lng.toFixed(5); ch.gpsSource = "placé sur la carte le " + dateLocale(auj());
     sauver(); toast(`${ch.nom} placé sur la carte.`); aller("carte", { ...f, focus: ch.id });
   });
-  setTimeout(() => carte.invalidateSize(), 50);
+  /* La carte a pu être remplacée entre-temps (changement de filtre) : ne pas redessiner une carte retirée (erreur « clearRect ») */
+  setTimeout(() => { if (carteLeaflet === carte && carte._container && carte._container.isConnected) carte.invalidateSize(); }, 50);
 };
 
 /* ---------- Géolocalisation des adresses ---------- */
@@ -11026,7 +11041,7 @@ window.__allerVers = (v) => {
   'use strict';
   var S = window.Socle;
   if (!S) return;
-  S.init({logiciel: "AquaSol", version: "2.3.0", suite: 'chantier', cles: [], depot: 'didail84/aquasol',
+  S.init({logiciel: "AquaSol", version: "2.3.1", suite: 'chantier', cles: [], depot: 'didail84/aquasol',
     recharger: function () { location.reload(); }});
   var RETIRER = ["Ctrl+Z", "Ctrl+Maj+Z", "Ctrl+Maj+D"];
   S.raccourcis = S.raccourcis.filter(function (r) { return RETIRER.indexOf(r.combo) < 0; });
@@ -11047,7 +11062,10 @@ window.__allerVers = (v) => {
 
   /* ---------- Socle 3.0 : Le Carrefour — nouveautés, prochainement, liens avec les autres logiciels ---------- */
   var SC = window.Socle;
-  SC.conf.nouveautes = [{version: '2.3.0', date: '2026-12-05', lignes: [
+  SC.conf.nouveautes = [{version: '2.3.1', date: '2026-12-09', lignes: [
+    'Carte : plus d’erreur « clearRect » ni de carte fantôme quand on change de filtre rapidement.',
+    'Banc d’essai : 10 nouveaux cas sur les seuils d’eau potable (arrêté du 11 janvier 2007).'
+  ]}, {version: '2.3.0', date: '2026-12-05', lignes: [
     {texte: 'Le Carrefour (Ctrl+Maj+K) : tous vos logiciels en tuiles, « Reprendre » là où vous en étiez, chercher dans tous les logiciels, santé de l’ensemble, copie de toutes les sauvegardes sur clé USB ou NAS.', aller: function () { window.Socle.carrefour.ouvrir(); }},
     {texte: 'Réglages communs : thème, taille du texte, densité, langue, niveau d’affichage, clé de l’assistant IA, code de verrouillage, profils et en-tête société (PDF, devis) — changés une fois, appliqués dans tous les logiciels.', aller: function () { window.Socle.ui.reglages('communs'); }},
     {texte: 'Fenêtre : Ctrl+Alt+← → ↑ ↓ rangent la fenêtre sur une moitié de l’écran (Ctrl+Alt+Entrée : grande), bords des panneaux à tirer à la souris, dispositions mémorisées, mode chantier à gros boutons (Ctrl+Alt+M).', aller: function () { window.Socle.fenetre.ouvrirDispositions(); }},

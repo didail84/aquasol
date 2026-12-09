@@ -1,3 +1,10 @@
+## AquaSol 2.3.1
+
+### Fiabilité — série de tests commune (09/12/2026)
+- Carte : plus d’erreur « clearRect » ni de carte fantôme quand on change de filtre rapidement.
+- Banc d’essai : 10 nouveaux cas sur les seuils d’eau potable (arrêté du 11 janvier 2007).
+- Nouvelle série de tests commune à tous les logiciels (visite automatique, saisies pièges, sauvegardes, exports, hors ligne, grosse charge, sécurité, test du test), lancée sur Windows, Mac et Linux à chaque envoi.
+
 ## AquaSol 2.3.0
 
 ### Socle 3.0 « Le Carrefour » — tous les logiciels reliés
