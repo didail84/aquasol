@@ -22,7 +22,7 @@
     "test:du-test": "node tests/test-du-test.js"
   },
   "devDependencies": {
-    "electron": "43.7.11",
+    "electron": "45.6.1",
     "@electron/packager": "^20.3.0",
     "electron-builder": "26.17.0"
   },
