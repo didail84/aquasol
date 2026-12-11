@@ -33,6 +33,7 @@
   /* ---------- Socle 3.0 : Le Carrefour — nouveautés, prochainement, liens avec les autres logiciels ---------- */
   var SC = window.Socle;
   SC.conf.nouveautes = [{version: '2.3.1', date: '2026-12-09', lignes: [
+    'Mention de propriété en bas de la fenêtre : © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.',
     'Carte : plus d’erreur « clearRect » ni de carte fantôme quand on change de filtre rapidement.',
     'Banc d’essai : 10 nouveaux cas sur les seuils d’eau potable (arrêté du 11 janvier 2007).'
   ]}, {version: '2.3.0', date: '2026-12-05', lignes: [

@@ -1,5 +1,8 @@
 ## AquaSol 2.3.1
 
+### Propriété
+- Mention en bas de la fenêtre et dans « À propos » : **© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.** Licence : tous droits réservés.
+
 ### Fiabilité — série de tests commune (09/12/2026)
 - Carte : plus d’erreur « clearRect » ni de carte fantôme quand on change de filtre rapidement.
 - Banc d’essai : 10 nouveaux cas sur les seuils d’eau potable (arrêté du 11 janvier 2007).

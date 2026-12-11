@@ -5,7 +5,7 @@
   "description": "Suivi des analyses d'eau et de sol par chantier, avec normes, alertes de périodicité et assistant IA Gemini",
   "main": "main.js",
   "author": "Didier Beltran",
-  "license": "MIT",
+  "license": "UNLICENSED",
   "scripts": {
     "start": "electron .",
     "pack-mac": "electron-packager . AquaSol --overwrite --icon=build/icon.icns --out=dist --ignore=^/dist --ignore=^/Installer --ignore=LISEZMOI",
