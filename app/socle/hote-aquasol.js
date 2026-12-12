@@ -11,7 +11,7 @@
   'use strict';
   var S = window.Socle;
   if (!S) return;
-  S.init({logiciel: "AquaSol", version: "2.3.1", suite: 'chantier', cles: [], depot: 'didail84/aquasol',
+  S.init({logiciel: "AquaSol", version: "2.4.0", suite: 'chantier', cles: [], depot: 'didail84/aquasol',
     recharger: function () { location.reload(); }});
   var RETIRER = ["Ctrl+Z", "Ctrl+Maj+Z", "Ctrl+Maj+D"];
   S.raccourcis = S.raccourcis.filter(function (r) { return RETIRER.indexOf(r.combo) < 0; });
@@ -32,7 +32,11 @@
 
   /* ---------- Socle 3.0 : Le Carrefour — nouveautés, prochainement, liens avec les autres logiciels ---------- */
   var SC = window.Socle;
-  SC.conf.nouveautes = [{version: '2.3.1', date: '2026-12-09', lignes: [
+  SC.conf.nouveautes = [{version: '2.4.0', date: '2026-12-12', lignes: [
+    "Envoyer (📤 en bas de la fenêtre, Ctrl+Maj+E) : par WhatsApp ou par mail, avec le PDF de l’écran affiché ; carnet de contacts commun à tous les logiciels.",
+    "Imprimer (🖨, Ctrl+P) : avec l’en-tête de la société, la date, les numéros de page et la mention © DIDIER BELTRAN en pied de page.",
+    "Documents et photos (📎, Ctrl+Maj+J) : pièces jointes rangées par dossier ; Numériser avec le scanner de l’ordinateur, la caméra ou une photo — recadrée, contrastée, plusieurs pages réunies en un seul PDF."
+  ]}, {version: '2.3.1', date: '2026-12-09', lignes: [
     'Mention de propriété en bas de la fenêtre : © DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.',
     'Carte : plus d’erreur « clearRect » ni de carte fantôme quand on change de filtre rapidement.',
     'Banc d’essai : 10 nouveaux cas sur les seuils d’eau potable (arrêté du 11 janvier 2007).'

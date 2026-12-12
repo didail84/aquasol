@@ -15,6 +15,8 @@ Suite **Chantier**. Dépôt : `didail84/aquasol`.
 
 ## Historique
 
+- 2026-12-12 — **2.4.0** : socle 3.3.0 « Partager » (envoyer par WhatsApp ou mail avec PDF de l’écran, contacts communs, impression avec en-tête et mention ©, numérisation scanner / caméra / photo en PDF, documents et photos par dossier).
+
 - 2026-12-09 — **2.3.1** : série de tests commune (socle 3.1) ; Carte : plus d’erreur « clearRect » ni de carte fantôme quand on change de filtre rapidement ; Banc d’essai : 10 nouveaux cas sur les seuils d’eau potable (arrêté du 11 janvier 2007)
 - 2026-12-05 — **2.3.0** : socle 3.0.0 « Le Carrefour » (réglages communs, registre et lancement des logiciels, Ctrl+Maj+K, rangement de la fenêtre, panneaux redimensionnables, dispositions, mode chantier, presse-papiers chantier, envois entre logiciels, Quoi de neuf, Prochainement, Mon idée, astuces, santé).
 
