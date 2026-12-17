@@ -171,6 +171,25 @@ NOUVEAUTÉS (version 2.1)
     facultatif. Si le fichier de données est modifié depuis un autre ordinateur,
     AquaSol propose de recharger.
 
+NOUVEAUTÉS (version 2.5) — DONNÉES PUBLIQUES
+--------------------------------------------
+  • Sur la fiche d'un chantier, carte « 🌍 Données publiques autour du chantier » :
+    bouton « Récupérer » (puis « Actualiser »). AquaSol cherche :
+      - la commune et son code INSEE (API Géo) ;
+      - les risques naturels recensés sur la commune (Géorisques) — inondation,
+        mouvement de terrain, cavités… sont signalés en rouge ;
+      - la nappe : le piézomètre suivi le plus proche et sa dernière profondeur (Hub'Eau).
+        C'est la mesure au piézomètre, pas sous le chantier : à confirmer sur place ;
+      - l'eau du robinet de la commune : dernier contrôle sanitaire et nitrates (Hub'Eau).
+    Il faut la commune ou, mieux, les coordonnées GPS du chantier. Les données sont gardées
+    dans le chantier : visibles hors ligne, dans la page Claude, dans le rapport PDF et
+    connues de l'assistant IA.
+  • Chaque donnée porte une étiquette (📚 source, ⚠️ à rafraîchir) avec la date et la licence.
+  • Réglages communs (Ctrl+,) › Sources et licences : état des sources d'AquaSol, catalogue
+    complet de 30 sources et clés éventuelles (réglées une fois pour tous les logiciels).
+  • Pluie des 3 jours précédents (Open-Meteo) et recherche d'adresses (IGN) : si le service
+    ne répond pas, la dernière valeur connue est reprise et signalée.
+
 IMPORTANT
 ---------
   Les seuils livrés (arrêté du 7/09/2009 ANC, arrêté du 21/07/2015, arrêté du 11/01/2007

@@ -12,6 +12,8 @@
  *  - (3.0) le Carrefour : fichiers communs (réglages, registre des logiciels, activité, presse-papiers
  *    chantier, idées), boîtes d'envoi entre logiciels, lancement d'un autre logiciel, rangement de la
  *    fenêtre (moitiés, quarts, plein écran), dernière version publiée, espace disque, « tout copier ».
+ *  - (3.4) Sources : demandes aux sites du catalogue de sources (et seulement à eux), paquets de données
+ *    déposés par Relais dans Documents/Didail/Donnees.
  *  - (3.3) Partager : PDF de la vue, impression avec en-tête et mention, envois (WhatsApp, mail avec pièce
  *    jointe .eml), numérisation (outil du système + repérage des nouveaux documents), pièces jointes.
  */
@@ -27,6 +29,8 @@ async function ecrireSur(p, data) { await fs.mkdir(path.dirname(p), {recursive: 
 
 const COMMUNS = ['reglages-communs.json', 'logiciels.json', 'activite.json', 'presse-papiers.json', 'idees.json', 'a-ouvrir.json', 'contacts.json'];
 const MENTION = '© DIDIER BELTRAN — Toute reproduction et modification du logiciel est interdite.';
+/* 3.4 — sites joignables par Socle.sources (repris de app/socle/sources.js ; le banc d'essai vérifie que les deux listes sont identiques) */
+const HOTES_SOURCES = ['api.gbif.org', 'api.inaturalist.org', 'api.le-systeme-solaire.net', 'api.nasa.gov', 'api.open-meteo.com', 'api.tcgdex.net', 'api.tela-botanica.org', 'api.themoviedb.org', 'apicarto.ign.fr', 'apod.nasa.gov', 'archive-api.open-meteo.com', 'assets.tcgdex.net', 'brickset.com', 'commons.wikimedia.org', 'covers.openlibrary.org', 'data.geopf.fr', 'fr.wikipedia.org', 'geo.api.gouv.fr', 'geoservices.brgm.fr', 'hubeau.eaufrance.fr', 'image.tmdb.org', 'images-api.nasa.gov', 'openlibrary.org', 'overpass-api.de', 'public-api.meteofrance.fr', 'query.wikidata.org', 'rebrickable.com', 'taxref.mnhn.fr', 'upload.wikimedia.org', 'world.openfoodfacts.org', 'www.data.gouv.fr', 'www.georisques.gouv.fr', 'www.themealdb.com', 'www.thesportsdb.com', 'www.vigicrues.gouv.fr', 'www.wikidata.org'];
 const EXT_DOC = /\.(pdf|jpe?g|png|tiff?|bmp|heic|webp)$/i;
 
 function installer({app, ipcMain, shell, dialog, Notification, PKG, fenetre}) {
@@ -151,6 +155,34 @@ function installer({app, ipcMain, shell, dialog, Notification, PKG, fenetre}) {
     return dest;
   });
 
+
+  /* ================= 3.4 « Sources » ================= */
+  ipcMain.handle('socle:source', async (ev, url, opts) => {
+    let u;
+    try { u = new URL(String(url)); } catch (e) { throw new Error('Adresse refusée'); }
+    if (u.protocol !== 'https:' || !HOTES_SOURCES.includes(u.hostname)) throw new Error('Site hors du catalogue de sources : ' + u.hostname);
+    const entetes = {'User-Agent': 'Didail-Socle/3.4 (logiciels de Didier Beltran)'};
+    const e0 = (opts && opts.entetes) || {};
+    for (const k of Object.keys(e0)) if (/^(accept|authorization|apikey|x-api-key)$/i.test(k)) entetes[k] = String(e0[k]).slice(0, 500);
+    const {net} = require('electron');
+    const ctl = new AbortController();
+    const minuterie = setTimeout(() => ctl.abort(), 20000);
+    try {
+      const r = await net.fetch(u.toString(), {headers: entetes, signal: ctl.signal, redirect: 'follow'});
+      const fin = new URL(r.url || u.toString());
+      if (!HOTES_SOURCES.includes(fin.hostname)) throw new Error('Redirection hors du catalogue : ' + fin.hostname);
+      const buf = Buffer.from(await r.arrayBuffer());
+      if (buf.length > 5 * 1024 * 1024) throw new Error('Réponse trop grosse (plus de 5 Mo)');
+      return {statut: r.status, type: r.headers.get('content-type') || '', texte: buf.toString('utf8')};
+    } catch (e) {
+      if (e.name === 'AbortError') throw new Error('Le site ne répond pas (20 s)');
+      throw e;
+    } finally { clearTimeout(minuterie); }
+  });
+  ipcMain.handle('socle:lireDonnees', async (ev, nom) => {
+    if (!/^[a-z0-9][a-z0-9-]{0,60}$/.test(String(nom || ''))) throw new Error('Nom de paquet refusé');
+    return fs.readFile(path.join(racine(), 'Donnees', nom + '.json'), 'utf8').catch(() => null);
+  });
 
   /* ================= 3.3 « Partager » : envoyer, imprimer, numériser, pièces jointes ================= */
   const esc = (t) => String(t == null ? '' : t).replace(/[&<>"]/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));

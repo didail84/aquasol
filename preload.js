@@ -18,8 +18,6 @@ contextBridge.exposeInMainWorld("aquasol", {
   sauverPhoto: (o) => ipcRenderer.invoke("photo:sauver", o),
   lirePhoto: (ref) => ipcRenderer.invoke("photo:lire", ref),
   supprimerPhoto: (ref) => ipcRenderer.invoke("photo:supprimer", ref),
-  meteo: (o) => ipcRenderer.invoke("meteo:pluie", o),
-  geocoder: (o) => ipcRenderer.invoke("geo:adresse", o),
   choisirDossierSimple: (o) => ipcRenderer.invoke("dossier:choisir", o || {}),
   ecrireDansDossier: (o) => ipcRenderer.invoke("dossier:ecrire", o),
   ouvrirDossier: (d) => ipcRenderer.invoke("dossier:ouvrir", d),
@@ -69,5 +67,7 @@ contextBridge.exposeInMainWorld('socleDisque', {
   piecesDossiers: (l) => ipcRenderer.invoke('socle:piecesDossiers', l),
   piecesLister: (l, d) => ipcRenderer.invoke('socle:piecesLister', l, d),
   pieceAjouter: (l, d, n, c) => ipcRenderer.invoke('socle:pieceAjouter', l, d, n, c),
-  pieceSupprimer: (l, d, n) => ipcRenderer.invoke('socle:pieceSupprimer', l, d, n)
+  pieceSupprimer: (l, d, n) => ipcRenderer.invoke('socle:pieceSupprimer', l, d, n),
+  source: (u, o) => ipcRenderer.invoke('socle:source', u, o),
+  lireDonnees: (n) => ipcRenderer.invoke('socle:lireDonnees', n)
 });

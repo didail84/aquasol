@@ -4,7 +4,8 @@
   ],
   "logiciel": "AquaSol",
   "bancs": [
-    "node tests/banc-calculs.js"
+    "node tests/banc-calculs.js",
+    "node tests/banc-sources.js"
   ],
   "mutation": {
     "fichiers": [

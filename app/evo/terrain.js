@@ -271,9 +271,9 @@ VUES.saisie = (c, params) => {
       lireChamps();
       const lat = nombre(brouillon.gps?.lat) ?? nombre(ch?.lat), lon = nombre(brouillon.gps?.lon) ?? nombre(ch?.lon);
       if (lat === null || lon === null) return toast("Renseigne d'abord les coordonnées GPS.");
-      const r = await window.aquasol.meteo({ lat, lon, date: brouillon.date });
+      const r = await window.meteoPluie({ lat, lon, date: brouillon.date });
       if (r.erreur) return avertir(r.erreur);
-      brouillon.pluie72h = String(r.pluie72h).replace(".", ","); rerendre(); toast(`Pluie des 3 jours précédents : ${brouillon.pluie72h} mm (Open-Meteo).`);
+      brouillon.pluie72h = String(r.pluie72h).replace(".", ","); rerendre(); toast(`Pluie des 3 jours précédents : ${brouillon.pluie72h} mm (Open-Meteo${r.perime ? ", dernière valeur connue" : ""}${r.manquants ? ", " + r.manquants + " jour(s) sans mesure" : ""}).`, 4000);
     };
     $("#s-photos", c).onchange = async (e) => {
       const fichiers = [...e.target.files]; if (!fichiers.length) return;

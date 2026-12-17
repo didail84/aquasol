@@ -177,3 +177,13 @@ html.sc-avec-mention body{padding-bottom:18px}
   html.sc-impr-nav .sc-impr-pied{bottom:0;justify-content:center;font-weight:bold;border-top:1px solid #999;padding-top:2px}
   html.sc-impr-nav body{padding-top:16px;padding-bottom:16px}
 }
+
+/* 3.4 — Sources et licences */
+.sc-src{display:inline-block;font-size:.78em;padding:.1em .5em;border-radius:999px;border:1px solid var(--sc-trait);background:var(--sc-fond2);color:var(--sc-encre2);white-space:nowrap;cursor:help}
+.sc-src-verifie{border-color:var(--sc-ok);color:var(--sc-ok)}
+.sc-src-ia{border-color:#6A45A8;color:#6A45A8}
+.sc-src-confirmer{border-color:var(--sc-warn);color:var(--sc-warn)}
+.sc-lic{font-size:.85em;padding:.05em .4em;border-radius:4px}
+.sc-lic-ok{color:var(--sc-ok)}
+.sc-lic-var{color:var(--sc-warn);font-weight:600}
+.sc-lic-nc{color:var(--sc-bad);font-weight:600}

@@ -145,7 +145,7 @@ async function geolocaliserAdresses(chs, apres) {
   let stop = false, ok = 0; $("#geo-stop").onclick = () => { stop = true; };
   for (let i = 0; i < cibles.length && !stop; i++) {
     const ch = cibles[i]; const q = [ch.adresse, ch.commune].filter(Boolean).join(" ");
-    const r = await window.aquasol.geocoder({ q });
+    const r = await window.geocoderAdresse({ q });
     let ligne;
     if (r.erreur) { ligne = `⚠️ ${esc(ch.nom)} : ${esc(r.erreur)}`; stop = true; }
     else if (r.introuvable || (r.score ?? 0) < 0.35) ligne = `❓ ${esc(ch.nom)} : adresse non trouvée`;

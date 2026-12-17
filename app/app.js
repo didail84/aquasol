@@ -1316,6 +1316,7 @@ async function rapportPdf(ch) {
     const interp = dern.find(cp => cp.interpretationIA);
     if (interp) corps += `<div class="ia"><b>Avis de l'assistant IA (${dateLocale(interp.date)}) :</b><div style="white-space:pre-wrap">${miseEnForme(interp.interpretationIA)}</div></div>`;
   }
+  if (typeof window.blocPdfDonneesPubliques === "function") corps += window.blocPdfDonneesPubliques(ch);
   const html = `<!doctype html><html><head><meta charset="utf-8"><style>
     body{font:11px/1.45 -apple-system,"Segoe UI",Arial,sans-serif;color:#1f2a26;margin:0}
     .ent{border-bottom:3px solid #1d6f8a;padding-bottom:8px;margin-bottom:12px;display:flex;justify-content:space-between}

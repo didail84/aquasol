@@ -1,3 +1,17 @@
+## AquaSol 2.5.0
+
+### Données publiques autour du chantier (socle 3.4 « Sources et licences »)
+- Fiche chantier › 🌍 **Données publiques** : commune et code INSEE (API Géo), risques naturels recensés sur la commune (Géorisques, risques utiles pour l’ouvrage en rouge), piézomètre suivi le plus proche et dernière profondeur de la nappe (Hub’Eau), dernier contrôle sanitaire de l’eau du robinet et nitrates (Hub’Eau).
+- Données gardées dans le chantier : visibles hors ligne et dans la page Claude, ajoutées au **rapport PDF** et au contexte de l’**assistant IA**.
+- Chaque donnée porte son étiquette (📚 source, ⚠️ à rafraîchir), sa date et sa licence ; mentions obligatoires affichées.
+- Pluie des 3 jours précédents (Open-Meteo, archives comprises) et recherche d’adresses (IGN) passent par le catalogue de sources commun : dernière valeur connue si le service ne répond pas, jours sans mesure signalés.
+- **Réglages communs › Sources et licences** : état des sources d’AquaSol, catalogue complet (30 sources), clés à régler une seule fois pour tous les logiciels.
+
+### Fiabilité
+- Banc d’essai : socle 139 cas, calculs 53 cas, **données publiques 23 cas** (nouveau), démarrage avec essai complet de la carte « Données publiques » sur des réponses d’exemple.
+
+---
+
 ## AquaSol 2.4.0
 
 ### Partager (socle 3.3)

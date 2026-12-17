@@ -261,38 +261,7 @@ ipcMain.handle("fichier:ouvrir", async (_e, { filtres, titre }) => {
   return { nom: path.basename(r.filePaths[0]), base64: buf.toString("base64") };
 });
 
-// ---------- Pluie des jours précédents (Open-Meteo, gratuit, sans clé) ----------
-ipcMain.handle("meteo:pluie", async (_e, { lat, lon, date }) => {
-  try {
-    const fin = date || new Date().toISOString().slice(0, 10);
-    const d = new Date(fin + "T12:00:00"); d.setDate(d.getDate() - 3);
-    const debut = d.toISOString().slice(0, 10);
-    const recent = (Date.now() - new Date(fin + "T00:00:00").getTime()) < 80 * 86400000;
-    const base = recent ? "https://api.open-meteo.com/v1/forecast" : "https://archive-api.open-meteo.com/v1/archive";
-    const url = `${base}?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&daily=precipitation_sum&timezone=Europe%2FParis&start_date=${debut}&end_date=${fin}`;
-    const rep = await fetch(url, { signal: AbortSignal.timeout(10000) });
-    if (!rep.ok) return { erreur: `Service météo indisponible (${rep.status}).` };
-    const j = await rep.json();
-    const jours = (j.daily?.time || []).map((t, i) => ({ date: t, mm: j.daily.precipitation_sum[i] }));
-    const avant = jours.filter(x => x.date < fin);
-    const total = avant.reduce((s, x) => s + (Number(x.mm) || 0), 0);
-    return { pluie72h: Math.round(total * 10) / 10, jours };
-  } catch (e) { return { erreur: "Impossible de joindre le service météo : " + e.message }; }
-});
-
-// ---------- Géolocalisation d'adresses (Géoplateforme IGN / Base Adresse Nationale) ----------
-ipcMain.handle("geo:adresse", async (_e, { q }) => {
-  const essais = [`https://data.geopf.fr/geocodage/search?q=${encodeURIComponent(q)}&limit=1`, `https://api-adresse.data.gouv.fr/search/?q=${encodeURIComponent(q)}&limit=1`];
-  for (const url of essais) {
-    try {
-      const rep = await fetch(url, { signal: AbortSignal.timeout(8000) }); if (!rep.ok) continue;
-      const j = await rep.json(); const f = j.features && j.features[0];
-      if (f) return { lat: f.geometry.coordinates[1], lon: f.geometry.coordinates[0], label: f.properties.label, score: f.properties.score, type: f.properties.type };
-      return { introuvable: true };
-    } catch (e) { /* essai suivant */ }
-  }
-  return { erreur: "Service d'adresses injoignable (connexion internet ?)" };
-});
+// Pluie des jours précédents et recherche d'adresses : depuis la 2.5, par le catalogue de sources du socle (socle-main.js, « socle:source »).
 
 // ---------- Dossier des espaces clients (fichiers HTML mis à jour automatiquement) ----------
 ipcMain.handle("dossier:choisir", async (_e, { titre }) => {

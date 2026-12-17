@@ -11,10 +11,12 @@
   'use strict';
   var S = window.Socle;
   if (!S) return;
-  S.init({logiciel: "AquaSol", version: "2.4.0", suite: 'chantier', cles: [], depot: 'didail84/aquasol',
+  S.init({logiciel: "AquaSol", version: "2.5.0", suite: 'chantier', cles: [], depot: 'didail84/aquasol',
     recharger: function () { location.reload(); }});
   var RETIRER = ["Ctrl+Z", "Ctrl+Maj+Z", "Ctrl+Maj+D"];
   S.raccourcis = S.raccourcis.filter(function (r) { return RETIRER.indexOf(r.combo) < 0; });
+  /* Socle 3.4 : sources de données publiques utilisées par AquaSol (licences et mentions : Réglages communs › Sources et licences) */
+  S.sources.utiliser(['hubeau', 'georisques', 'geo-api', 'ign-geocodage', 'open-meteo']);
   S.ui.installer({barre: true});
   /* La barre d'état du socle prend 30 px en bas : la page du logiciel s'arrête au-dessus */
   var st = document.createElement('style');
@@ -32,7 +34,12 @@
 
   /* ---------- Socle 3.0 : Le Carrefour — nouveautés, prochainement, liens avec les autres logiciels ---------- */
   var SC = window.Socle;
-  SC.conf.nouveautes = [{version: '2.4.0', date: '2026-12-12', lignes: [
+  SC.conf.nouveautes = [{version: '2.5.0', date: '2026-12-17', lignes: [
+    "Fiche chantier › 🌍 Données publiques autour du chantier : commune, risques naturels recensés (Géorisques), nappe la plus proche avec sa dernière profondeur (Hub’Eau) et qualité de l’eau du robinet de la commune (Hub’Eau). Gardées dans le chantier : visibles hors ligne et connues de l’assistant IA.",
+    "Chaque donnée porte son étiquette (📚 source, ⚠️ à rafraîchir) avec la date et la licence ; mentions obligatoires affichées.",
+    "Pluie des jours précédents et recherche d’adresses passent par le catalogue de sources commun : dernière valeur connue si le service ne répond pas.",
+    {texte: "Réglages communs › Sources et licences : les sources d’AquaSol, leur état, le catalogue complet (30 sources) et les clés, à régler une seule fois pour tous les logiciels.", aller: function () { window.Socle.ui.reglages('sources'); }}
+  ]}, {version: '2.4.0', date: '2026-12-12', lignes: [
     "Envoyer (📤 en bas de la fenêtre, Ctrl+Maj+E) : par WhatsApp ou par mail, avec le PDF de l’écran affiché ; carnet de contacts commun à tous les logiciels.",
     "Imprimer (🖨, Ctrl+P) : avec l’en-tête de la société, la date, les numéros de page et la mention © DIDIER BELTRAN en pied de page.",
     "Documents et photos (📎, Ctrl+Maj+J) : pièces jointes rangées par dossier ; Numériser avec le scanner de l’ordinateur, la caméra ou une photo — recadrée, contrastée, plusieurs pages réunies en un seul PDF."

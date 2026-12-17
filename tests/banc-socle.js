@@ -291,6 +291,120 @@ async function rejette(nom, fn, motif) { try { await fn(); cas(nom, false, 'pas 
   cas('N11 contenu fourni par le logiciel (sans PDF imposé)', c0.titre === 'Devis 12' && c0.texte === 'Voici le devis' && c0.pdf === null);
   delete S.conf.partage;
 
+  /* O — Sources et licences (3.4) */
+  {
+    const SO = S.sources;
+    const ids = SO.CATALOGUE.map((s) => s.id);
+    cas('O1 catalogue : au moins 30 sources, identifiants uniques', ids.length >= 30 && new Set(ids).size === ids.length, ids.length);
+    const malFaites = SO.CATALOGUE.filter((s) => !SO.LICENCES[s.licence] || ![1, 2, 3, 4].includes(s.niveau) || !s.attribution || !s.suites.length ||
+      (s.niveau < 4 && (!/^https:\/\//.test(s.base) || !/^https:\/\//.test(s.doc))) || (s.cle && !/^https:\/\//.test(s.cle.obtenir)));
+    egal('O2 chaque source : licence connue, niveau, mention, adresses https, lien pour la clé', malFaites.map((s) => s.id), []);
+    const fMain = [path.join(__dirname, '..', 'electron', 'socle-main.js'), path.join(__dirname, '..', 'socle-main.js')].find((f) => fs.existsSync(f));
+    const hm = fMain ? /HOTES_SOURCES = (\[[^\]]*\])/.exec(fs.readFileSync(fMain, 'utf8')) : null;
+    if (hm) egal('O3 sites autorisés : même liste dans la page et dans l’appli', JSON.parse(hm[1].replace(/'/g, '"')), SO.hotes());
+    else cas('O3 sites autorisés présents dans socle-main.js (logiciel : copier le socle-main.js à jour du socle)', !fMain);
+    const ch = SO.catalogue({suite: 'chantier'});
+    cas('O4 filtre par suite, tri par niveau', ch.some((s) => s.id === 'hubeau') && !ch.some((s) => s.id === 'tmdb') && ch.every((s, i) => !i || ch[i - 1].niveau <= s.niveau));
+    egal('O5 recherche dans le catalogue (accents ignorés)', SO.catalogue({texte: 'piezometrie'}).map((s) => s.id), ['hubeau']);
+    egal('O6 usage commercial : Hub’Eau oui, Open-Meteo gratuit non, GBIF selon la donnée', [SO.licence('hubeau').commercial, SO.licence('open-meteo').commercial, SO.licence('gbif').commercial], [true, false, null]);
+
+    const v1 = SO.utiliser(['hubeau', 'open-meteo', 'osm-overpass', 'tmdb', 'gbif']);
+    cas('O7 logiciel gratuit : Open-Meteo accepté avec avertissement', v1.ok && v1.avertissements.some((a) => a.id === 'open-meteo') && v1.partage.some((a) => a.id === 'osm-overpass'), v1);
+    S.conf.payant = true;
+    await rejette('O8 logiciel payant : source non commerciale refusée', async () => SO.utiliser(['hubeau', 'open-meteo']), /Open-Meteo/);
+    SO.utiliser(['hubeau', 'gbif']);
+    cas('O9 logiciel payant : GBIF limité aux données libres (CC0, CC BY)', /license=CC0_1_0&license=CC_BY_4_0/.test(SO.url('gbif', '/occurrence/search', {q: 'loup'})), SO.url('gbif', '/occurrence/search', {q: 'loup'}));
+    delete S.conf.payant;
+    cas('O10 logiciel gratuit : pas de filtre GBIF', !/license=/.test(SO.url('gbif', '/occurrence/search', {q: 'loup'})));
+
+    SO.utiliser(['hubeau', 'tmdb', 'rebrickable', 'systeme-solaire', 'nasa', 'osm-overpass', 'open-meteo']);
+    cas('O11 clé TMDB manquante repérée, NASA a sa clé de démonstration', SO.manqueCle('tmdb') && !SO.manqueCle('nasa') && /api_key=DEMO_KEY/.test(SO.url('nasa', '/planetary/apod')));
+    await rejette('O12 demande sans clé refusée avec le lien pour l’obtenir', () => SO.recuperer('tmdb', '/configuration'), /themoviedb\.org\/settings\/api/);
+    SO.reglerCle('tmdb', ' abc123 '); SO.reglerCle('rebrickable', 'rb9'); SO.reglerCle('systeme-solaire', 'g-1');
+    const ut = SO.url('tmdb', '/search/movie', {query: 'Rio Bravo', language: 'fr-FR'});
+    egal('O13 clé en paramètre, adresse bien formée', ut, 'https://api.themoviedb.org/3/search/movie?api_key=abc123&language=fr-FR&query=Rio%20Bravo');
+    egal('O14 clé masquée dans les journaux', SO.masquer(ut), 'https://api.themoviedb.org/3/search/movie?api_key=•••&language=fr-FR&query=Rio%20Bravo');
+    egal('O15 clé en en-tête (Rebrickable) et « Bearer » (Système Solaire)', [SO.entetes('rebrickable').Authorization, SO.entetes('systeme-solaire').Authorization], ['key rb9', 'Bearer g-1']);
+    await S.carrefour.envoyerReglages();
+    egal('O16 clé partagée avec tous les logiciels (réglages communs)', ((S.stock.lire('commun:reglages-communs.json', {}).valeurs || {})['sources-cles'] || {}).tmdb, 'abc123');
+    await rejette('O17 autre site refusé', async () => SO.url('hubeau', 'https://exemple.com/x'), /non autorisé/);
+    await rejette('O18 remontée de dossier refusée', async () => SO.url('hubeau', '/../../secret'), /refusé/);
+    cas('O19 adresse complète d’un site en plus (images TMDB) acceptée', SO.url('tmdb', 'https://image.tmdb.org/t/p/w200/x.jpg').startsWith('https://image.tmdb.org/'));
+
+    /* Demandes : faux Internet */
+    const vrai = SO._joindre; let appels = 0, reponse = '{"count":3}', panne = null;
+    SO._joindre = async () => { appels++; if (panne) { const x = new Error('Hub’Eau a répondu ' + panne); x.statut = panne; throw x; } return reponse; };
+    SO.cache.vider();
+    const r1 = await SO.recuperer('hubeau', '/v1/niveaux_nappes/stations', {code_departement: '84'});
+    const r2 = await SO.recuperer('hubeau', '/v1/niveaux_nappes/stations', {code_departement: '84'});
+    egal('O20 1ʳᵉ demande sur Internet, 2ᵉ depuis le cache', [appels, r1.depuisCache, r2.depuisCache, r2.donnees.count], [1, false, true, 3]);
+    egal('O21 étiquette 📚 avec source et licence', [r1.etiquette.type, r1.etiquette.source, r1.etiquette.licence], ['source', 'Hub’Eau', 'Licence Ouverte 2.0 (Etalab)']);
+    reponse = '{"count":4}';
+    const r3 = await SO.recuperer('hubeau', '/v1/niveaux_nappes/stations', {code_departement: '84'}, {forcer: true});
+    egal('O22 « forcer » redemande au site', [appels, r3.donnees.count], [2, 4]);
+    globalThis.navigator.onLine = false;
+    const r4 = await SO.recuperer('hubeau', '/v1/niveaux_nappes/stations', {code_departement: '84'}, {fraicheurJours: 0});
+    egal('O23 hors ligne : dernière réponse connue, marquée périmée', [appels, r4.perime, r4.donnees.count, r4.raison], [2, true, 4, 'hors ligne']);
+    await rejette('O24 hors ligne sans réponse connue : message clair', () => SO.recuperer('hubeau', '/v1/autre'), /indisponible : hors ligne/);
+    globalThis.navigator.onLine = true;
+    panne = 500;
+    const r5 = await SO.recuperer('hubeau', '/v1/niveaux_nappes/stations', {code_departement: '84'}, {fraicheurJours: 0});
+    cas('O25 site en panne : dernière réponse connue + raison', r5.perime && /500/.test(r5.raison), r5);
+    await rejette('O26 site en panne sans réponse connue : erreur', () => SO.recuperer('hubeau', '/v1/encore'), /500/);
+    panne = 403;
+    await rejette('O27 refus 403 : penser à la clé', () => SO.recuperer('tmdb', '/configuration'), /clé à vérifier/);
+    panne = null;
+    egal('O28 état noté (appels, erreurs)', [SO.etat('hubeau').appels, SO.etat('hubeau').erreurs], [4, 2]);
+    await rejette('O29 source non déclarée refusée', () => SO.recuperer('georisques', '/gaspar/risques'), /non déclarée/);
+    const q = S.stock.lire('sources-quota'); q.n['osm-overpass'] = 500; S.stock.ecrire('sources-quota', q);
+    await rejette('O30 limite du jour respectée', () => SO.recuperer('osm-overpass', '/interpreter', {data: '[out:json];node(1);out;'}), /limite du jour/);
+    SO._joindre = vrai;
+
+    /* Fraîcheur, étiquettes */
+    const vieux = new Date(Date.now() - 400 * 864e5).toISOString();
+    egal('O31 fraîcheur : frais, vieux, périmé', [SO.fraicheur('georisques', new Date().toISOString()), SO.fraicheur('georisques', new Date(Date.now() - 45 * 864e5).toISOString()), SO.fraicheur('georisques', vieux)], ['frais', 'vieux', 'perime']);
+    egal('O32 donnée périmée → ⚠️ à rafraîchir ; source « à confirmer » → ⚠️', [SO.etiquette('georisques', vieux).type, SO.etiquette('vigicrues').type, SO.etiquette('ia').type], ['confirmer', 'confirmer', 'ia']);
+    cas('O33 pastille HTML échappée', /sc-src-source/.test(SO.badge(r1)) && !/<script/.test(SO.badge({etiquette: Object.assign({}, r1.etiquette, {source: '<script>'})})));
+
+    /* Paquets de données (niveau 3) */
+    SO.paquet('communes-84', {version: '2026.11', date: new Date().toISOString().slice(0, 10), source: 'geo-api', donnees: ['Apt', 'Gordes']});
+    const p1 = await SO.donnees('communes-84');
+    egal('O34 paquet embarqué lu hors ligne', [p1.donnees.length, p1.depuisRelais, p1.etiquette.type], [2, false, 'source']);
+    const pontAvant = S.conf.pont;
+    S.conf.pont = {lireDonnees: async () => JSON.stringify({version: '2026.12', date: new Date().toISOString().slice(0, 10), source: 'geo-api', donnees: ['Apt', 'Gordes', 'Roussillon']})};
+    egal('O35 version plus récente déposée par Relais : prise en priorité', [(await SO.donnees('communes-84')).donnees.length, (await SO.donnees('communes-84')).depuisRelais], [3, true]);
+    S.conf.pont = {lireDonnees: async () => JSON.stringify({version: '2026.10', date: '2026-10-01', source: 'geo-api', donnees: []})};
+    egal('O36 version plus ancienne de Relais ignorée', (await SO.donnees('communes-84')).donnees.length, 2);
+    S.conf.pont = pontAvant;
+    SO.paquet('vieux', {version: '1', date: '2024-01-01', source: 'taxref', donnees: {}, frais: 365});
+    cas('O37 paquet trop vieux : ⚠️ à mettre à jour par Relais', (await SO.donnees('vieux')).etiquette.type === 'confirmer' && /Relais/.test((await SO.donnees('vieux')).etiquette.texte));
+    await rejette('O38 paquet sans source refusé', async () => SO.paquet('x', {version: '1', date: '2026-01-01'}), /obligatoires/);
+
+    /* Cascade : sources puis IA en dernier recours */
+    const iaVrai = S.ia.demander; let qIA = null;
+    S.ia.demander = async (qq) => { qIA = qq; return {texte: 'réponse IA', source: 'gemini'}; };
+    const c1 = await SO.chercher([async () => null, async () => ({donnees: 'trouvé', etiquette: SO.etiquette('taxref')})], 'Loup ?');
+    egal('O39 cascade : 1ʳᵉ source vide, 2ᵉ répond, IA non appelée', [c1.donnees, qIA], ['trouvé', null]);
+    const c2 = await SO.chercher([async () => { throw new Error('panne'); }], 'Loup ?');
+    cas('O40 cascade : tout échoue → IA, étiquetée 🤖 à vérifier, consigne « n’invente pas »', c2.ia && c2.etiquette.type === 'ia' && /N’invente/.test(qIA) && c2.erreurs[0] === 'panne', c2);
+    await rejette('O41 cascade sans IA permise : erreur claire', () => SO.chercher([async () => null], 'Loup ?', {sansIA: true}), /Aucune source/);
+    S.ia.demander = iaVrai;
+
+    /* Cache borné */
+    SO.cache.vider();
+    for (let i = 0; i < 170; i++) SO.cache.ecrire('k' + i, 'hubeau', {donnees: i, date: new Date(Date.now() + i).toISOString()});
+    cas('O42 cache borné à 150 réponses, les plus anciennes retirées', SO.cache.index().length === 150 && SO.cache.lire('k0') === null && SO.cache.lire('k169').donnees === 169);
+    SO.cache.vider();
+
+    /* Mentions et rapport */
+    const pied = SO.piedDePage();
+    cas('O43 mentions obligatoires (OSM, TMDB) sans l’IA', /contributeurs d’OpenStreetMap/.test(pied) && /TMDB/.test(pied) && !/IA/.test(pied), pied);
+    SO.reglerCle('systeme-solaire', '');
+    const rap = SO.rapport();
+    cas('O44 rapport : clé manquante, avertissements, sans la clé en clair', /Système Solaire.*CLÉ MANQUANTE/.test(rap) && /⚠️ Open-Meteo/.test(rap) && !/abc123/.test(rap), rap);
+    S.conf.sources = null;
+  }
+
   /* Cas volontairement faux (vérifie que le banc détecte une erreur) */
   if (FAUX) egal('Z1 cas faussé exprès', S.u.norm('Apt'), 'APT');
 
