@@ -1,8 +1,22 @@
 AQUASOL — Suivi des analyses d'eau et de sol par chantier
 ==========================================================
 
-INSTALLATION
-------------
+INSTALLATEURS DIRECTS (le plus simple)
+--------------------------------------
+Page de téléchargement : https://github.com/didail84/aquasol/releases/latest
+  • Windows : AquaSol-<version>-win-x64.exe → double-clic, puis Suivant.
+    Si « Windows a protégé votre ordinateur » : « Informations complémentaires »
+    → « Exécuter quand même ».
+  • Mac Intel (MacBook Pro 2011…) : AquaSol-<version>-mac-x64.dmg
+    Mac récent (puce Apple M1, M2…) : AquaSol-<version>-mac-arm64.dmg
+    → ouvre le .dmg, glisse AquaSol dans Applications ; la 1re fois,
+    clic droit sur AquaSol → « Ouvrir » (application non signée par Apple).
+  • Linux : AquaSol-<version>-linux-x86_64.AppImage → clic droit › Propriétés ›
+    « Autoriser l'exécution » (ou chmod +x), puis double-clic.
+Les données sont conservées d'une version à l'autre.
+
+INSTALLATION AVEC LE KIT (autre méthode)
+----------------------------------------
 Sur le Mac (macOS 12 ou plus récent)
   1. Décompresse le dossier AquaSol.
   2. Fais un clic droit sur « Installer_Mac.command » puis « Ouvrir »

@@ -1,3 +1,14 @@
+## Télécharger AquaSol 2.5.0
+
+| Ordinateur | Fichier à prendre |
+|---|---|
+| Windows | `AquaSol-2.5.0-win-x64.exe` |
+| Mac Intel (MacBook Pro 2011, macOS 12) | `AquaSol-2.5.0-mac-x64.dmg` |
+| Mac puce Apple (M1, M2…) | `AquaSol-2.5.0-mac-arm64.dmg` |
+| Linux | `AquaSol-2.5.0-linux-x86_64.AppImage` |
+
+Mac : la 1re fois, clic droit sur AquaSol › « Ouvrir ». Linux : rendre le fichier exécutable puis double-clic. Les données sont conservées.
+
 ## AquaSol 2.5.0
 
 ### Données publiques autour du chantier (socle 3.4 « Sources et licences »)

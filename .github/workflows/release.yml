@@ -1,4 +1,4 @@
-# Fabrique les installateurs Windows et Mac et les publie dans « Releases »
+# Fabrique les installateurs Windows, Mac et Linux et les publie dans « Releases »
 # quand une version (release) est publiée sur GitHub (ex. : v1.0.1).
 name: Installateurs
 
@@ -49,6 +49,8 @@ jobs:
             cmd: dist:win
           - os: macos-latest
             cmd: dist:mac
+          - os: ubuntu-latest
+            cmd: dist:linux
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -66,6 +68,7 @@ jobs:
           path: |
             dist/*.exe
             dist/*.dmg
+            dist/*.AppImage
           if-no-files-found: error
 
   release:
